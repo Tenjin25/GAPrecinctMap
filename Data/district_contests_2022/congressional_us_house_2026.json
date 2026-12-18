@@ -4,9 +4,11 @@
     "contest_type": "us_house",
     "year": 2026,
     "district_lines_year": 2022,
-    "status": "estimated",
-    "source": "2026 DRA blocks",
-    "generated_by": "scripts/build_district_races.py"
+    "status": "mixed",
+    "source": "Georgia precinct returns for identical boundaries, otherwise 2026 DRA blocks",
+    "generated_by": "scripts/build_district_races.py",
+    "reported_districts": 5,
+    "estimated_districts": 9
   },
   "general": {
     "results": {
@@ -16,12 +18,11 @@
         "other_votes": 0,
         "total_votes": 272877,
         "margin_pct": 2.8052932273515174,
-        "source_districts": [
-          1
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 1,
+        "dem_candidate": "Amanda Hollowell",
+        "rep_candidate": "James \"Jim\" Kingston",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "2": {
         "dem_votes": 148422,
@@ -29,12 +30,11 @@
         "other_votes": 0,
         "total_votes": 244060,
         "margin_pct": -21.62746865524871,
-        "source_districts": [
-          2
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 2,
+        "dem_candidate": "Sanford Bishop (I)",
+        "rep_candidate": "Matt Day",
+        "winner": "Democratic",
+        "winner_party": "DEM"
       },
       "3": {
         "dem_votes": 133240,
@@ -42,12 +42,11 @@
         "other_votes": 0,
         "total_votes": 321864,
         "margin_pct": 17.207267665846445,
-        "source_districts": [
-          3
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 3,
+        "dem_candidate": "Maura Keller",
+        "rep_candidate": "Brian Jack (I)",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "4": {
         "dem_votes": 254914,
@@ -119,12 +118,11 @@
         "other_votes": 0,
         "total_votes": 265179,
         "margin_pct": 20.80217513453177,
-        "source_districts": [
-          8
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 8,
+        "dem_candidate": "Kelly Esti",
+        "rep_candidate": "Austin Scott (I)",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "9": {
         "dem_votes": 115241,
@@ -176,12 +174,11 @@
         "other_votes": 0,
         "total_votes": 270542,
         "margin_pct": 4.164972536611691,
-        "source_districts": [
-          12
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 12,
+        "dem_candidate": "Ceretta Smith",
+        "rep_candidate": "Rick W. Allen (I)",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "13": {
         "dem_votes": 268037,

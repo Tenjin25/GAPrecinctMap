@@ -10895,8 +10895,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Cache destroyer token for static data requests.
     // Bump this value when you want browsers/CDNs to fetch fresh files immediately.
-    const DATA_CACHE_BUSTER = '2026-12-18-district-races-v5';
-    const APP_BUILD_ID = '2026-12-18-district-races-v5';
+    const DATA_CACHE_BUSTER = '2026-12-18-district-races-v6';
+    const APP_BUILD_ID = '2026-12-18-district-races-v6';
 
     function withCacheBuster(path) {
       const p = (path || '').toString().trim();
@@ -19809,7 +19809,7 @@ document.addEventListener('DOMContentLoaded', function() {
       const officeName = formatContestName(contestType, year);
       if (currentDistrictLinesYear === 2022 && [2024, 2026].includes(y) &&
           ['us_house', 'state_house', 'state_senate'].includes(contestType)) {
-        return `${officeName} (${year}) — Estimated partisan results on 2022 lines`;
+        return `${officeName} (${year}) — Reported and estimated`;
       }
 	      return Number.isFinite(Number(year)) ? `${officeName} (${year})` : officeName;
 	    }
@@ -20184,8 +20184,8 @@ document.addEventListener('DOMContentLoaded', function() {
 	          const opt = document.createElement('option');
 	          opt.value = `${item.contestType}_${item.year}`;
 	          if (item.contestType === 'us_house' && currentView === 'districts') {
-              const estimated = currentDistrictLinesYear === 2022 && [2024, 2026].includes(item.year);
-              opt.textContent = `US House (${item.year})${estimated ? ' — Estimated' : ''}`;
+              const mixed = currentDistrictLinesYear === 2022 && [2024, 2026].includes(item.year);
+              opt.textContent = `US House (${item.year})${mixed ? ' — Reported and estimated' : ''}`;
             } else if (isJudicial) {
               opt.textContent = `${formatContestName(item.contestType, item.year)} (${item.year})`;
 	          } else {
@@ -27493,6 +27493,11 @@ document.addEventListener('DOMContentLoaded', function() {
 
       let demCandidate = (row.dem_candidate || '').toString().trim();
       let repCandidate = (row.rep_candidate || '').toString().trim();
+      const reportedDistrict = Number(row.reported_district);
+      if (reportedDistrict) {
+        demCandidate ||= 'No Democratic candidate';
+        repCandidate ||= 'No Republican candidate';
+      }
       if ((!(demCandidate && repCandidate)) && contestType !== 'us_house') {
         try {
           const cand = await getContestCandidates(contestType, year);
@@ -27504,7 +27509,7 @@ document.addEventListener('DOMContentLoaded', function() {
       if (!repCandidate) repCandidate = getCandidateName(year, formatContestName(contestType, year), 'Republican');
       setVoteCounterHoverState(
         `Hover: ${districtLabel} ${districtNum}`,
-        `${formatContestLabel(contestType, year)}`,
+        reportedDistrict ? `${formatContestName(contestType, year)} (${year}) — Reported` : formatContestLabel(contestType, year),
         demVotes,
         repVotes,
         otherVotes,
@@ -27532,7 +27537,10 @@ document.addEventListener('DOMContentLoaded', function() {
         ? 'Congressional District'
         : (scope === 'state_senate' ? 'State Senate' : 'State House');
       const estimated = Array.isArray(row.source_districts);
-      const estimateNotes = estimated ? [
+      const resultNotes = reportedDistrict
+        ? `<div class="vhr-subtitle">Reported results · ${reportedDistrict === Number(districtNum)
+          ? 'Unchanged boundaries' : `Same boundaries as ${Number(year)} District ${reportedDistrict}`}</div>`
+        : estimated ? [
         'Estimated partisan results on 2022 lines',
         row.source_districts.length > 1 ? 'Multiple races from districts ' + row.source_districts.join(', ') : '',
         row.uncontested_sources?.length ? 'No major-party opponent in ' + row.uncontested_sources.join(', ') : ''
@@ -27576,7 +27584,7 @@ document.addEventListener('DOMContentLoaded', function() {
         showShiftLine: currentVizMode === 'shift' && Number.isFinite(shiftDelta) && !!prevYearForFlip,
         leadingContent: currentVizMode === 'demographics' && _demoHTML
           ? `<div class="vhr-demographics">${_demoHTML}<div class="vhr-demographics-divider"></div></div>`
-          : estimateNotes
+          : resultNotes
       });
       const copyText = `${districtLabel} ${districtNum} (Lines ${currentDistrictLinesYear})`;
       showHoverTooltip(

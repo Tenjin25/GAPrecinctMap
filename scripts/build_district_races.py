@@ -84,29 +84,42 @@ def build(blocks, race, year, raw):
 def write_results(scope, contest, year, lines, table, direct, rows, cross=None):
     assert len(table) == len(direct)
     estimated = cross is not None
+    # cross includes zero-vote block pairs. Require a one-to-one match in both directions.
+    identical = {}
+    if estimated:
+        pairs = cross.index.to_frame(index=False)
+        matches = pairs[~pairs.src.duplicated(False) & ~pairs.dst.duplicated(False)]
+        identical = dict(zip(matches.dst, matches.src))
     output = {}
     for district, counts in table.iterrows():
         d, r, o = map(int, counts)
         total = d+r+o
         row = dict(dem_votes=d, rep_votes=r, other_votes=o, total_votes=total,
                    margin_pct=100*(r-d)/total if total else 0)
-        if estimated:
+        if estimated and district not in identical:
             contributions = cross.xs(district, level=1)
             sources = contributions.index[contributions.sum(axis=1)>0].tolist()
             row.update(source_districts=sources, dem_candidate="Democratic", rep_candidate="Republican",
                        uncontested_sources=[s for s in sources if min(direct.loc[s, ["dem","rep"]]) == 0])
         else:
+            source = identical.get(district, district)
+            if estimated:
+                assert counts.tolist() == direct.loc[source].tolist()
+                row.update(reported_district=int(source))
             for party in PARTIES[:2]:
-                names = rows[(rows.src == district) & (rows.party == party)].groupby("candidate").votes.sum()
+                names = rows[(rows.src == source) & (rows.party == party)].groupby("candidate").votes.sum()
                 row[party+"_candidate"] = names.idxmax() if len(names) else ""
             row["winner"], row["winner_party"] = ("Democratic","DEM") if d>r else ("Republican","REP")
         output[str(district)] = row
     folder = DATA / f"district_contests_{lines}"
     file = f"{scope}_{contest}_{year}.json"
     meta = dict(scope=scope, contest_type=contest, year=year, district_lines_year=lines,
-                status="estimated" if estimated else "reported",
+                status="mixed" if estimated else "reported",
                 source=("2026 DRA blocks" if year==2026 else "2024 RDH precinct splits weighted by block CVAP") if estimated else ("Data/export-2022NovGen.json" if year == 2022 else "Georgia precinct returns"),
                 generated_by="scripts/build_district_races.py")
+    if estimated:
+        meta.update(reported_districts=len(identical), estimated_districts=len(table)-len(identical))
+        meta["source"] = "Georgia precinct returns for identical boundaries, otherwise " + meta["source"]
     payload = dict(meta=meta, general=dict(results=output))
     (folder/file).write_text(json.dumps(payload, indent=2)+"\n", encoding="utf8")
     entry = dict(meta, file=file, rows=len(table), districts=len(table), major_party_contested=True,

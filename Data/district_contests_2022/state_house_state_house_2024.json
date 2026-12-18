@@ -4,9 +4,11 @@
     "contest_type": "state_house",
     "year": 2024,
     "district_lines_year": 2022,
-    "status": "estimated",
-    "source": "2024 RDH precinct splits weighted by block CVAP",
-    "generated_by": "scripts/build_district_races.py"
+    "status": "mixed",
+    "source": "Georgia precinct returns for identical boundaries, otherwise 2024 RDH precinct splits weighted by block CVAP",
+    "generated_by": "scripts/build_district_races.py",
+    "reported_districts": 120,
+    "estimated_districts": 60
   },
   "general": {
     "results": {
@@ -16,12 +18,11 @@
         "other_votes": 0,
         "total_votes": 26422,
         "margin_pct": 60.67670880327,
-        "source_districts": [
-          1
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 1,
+        "dem_candidate": "John B. Zibluk",
+        "rep_candidate": "Mike Cameron",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "2": {
         "dem_votes": 0,
@@ -29,14 +30,11 @@
         "other_votes": 0,
         "total_votes": 27194,
         "margin_pct": 100.0,
-        "source_districts": [
-          2
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          2
-        ]
+        "reported_district": 2,
+        "dem_candidate": "",
+        "rep_candidate": "Steve Tarvin",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "3": {
         "dem_votes": 0,
@@ -44,14 +42,11 @@
         "other_votes": 0,
         "total_votes": 25884,
         "margin_pct": 100.0,
-        "source_districts": [
-          3
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          3
-        ]
+        "reported_district": 3,
+        "dem_candidate": "",
+        "rep_candidate": "Mitchell Horner",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "4": {
         "dem_votes": 0,
@@ -59,14 +54,11 @@
         "other_votes": 0,
         "total_votes": 14785,
         "margin_pct": 100.0,
-        "source_districts": [
-          4
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          4
-        ]
+        "reported_district": 4,
+        "dem_candidate": "",
+        "rep_candidate": "Kasey Carpenter",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "5": {
         "dem_votes": 0,
@@ -74,14 +66,11 @@
         "other_votes": 0,
         "total_votes": 24874,
         "margin_pct": 100.0,
-        "source_districts": [
-          5
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          5
-        ]
+        "reported_district": 5,
+        "dem_candidate": "",
+        "rep_candidate": "Matt Barton",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "6": {
         "dem_votes": 3894,
@@ -89,12 +78,11 @@
         "other_votes": 0,
         "total_votes": 26491,
         "margin_pct": 70.60133630289532,
-        "source_districts": [
-          6
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 6,
+        "dem_candidate": "Cathy Kott",
+        "rep_candidate": "Jason T. Ridley",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "7": {
         "dem_votes": 0,
@@ -102,14 +90,11 @@
         "other_votes": 0,
         "total_votes": 32125,
         "margin_pct": 100.0,
-        "source_districts": [
-          7
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          7
-        ]
+        "reported_district": 7,
+        "dem_candidate": "",
+        "rep_candidate": "Johnny Chastain",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "8": {
         "dem_votes": 5948,
@@ -117,12 +102,11 @@
         "other_votes": 0,
         "total_votes": 39197,
         "margin_pct": 69.65073857693191,
-        "source_districts": [
-          8
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 8,
+        "dem_candidate": "Charlotte Sleczkowski",
+        "rep_candidate": "Stan Gunter",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "9": {
         "dem_votes": 0,
@@ -130,14 +114,11 @@
         "other_votes": 0,
         "total_votes": 32101,
         "margin_pct": 100.0,
-        "source_districts": [
-          9
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          9
-        ]
+        "reported_district": 9,
+        "dem_candidate": "",
+        "rep_candidate": "William S. Wade",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "10": {
         "dem_votes": 5323,
@@ -145,12 +126,11 @@
         "other_votes": 0,
         "total_votes": 31194,
         "margin_pct": 65.87164198243252,
-        "source_districts": [
-          10
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 10,
+        "dem_candidate": "Paulette Williams",
+        "rep_candidate": "Victor Anderson",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "11": {
         "dem_votes": 6392,
@@ -158,12 +138,11 @@
         "other_votes": 0,
         "total_votes": 37120,
         "margin_pct": 65.5603448275862,
-        "source_districts": [
-          11
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 11,
+        "dem_candidate": "Kayla L. Hollifield",
+        "rep_candidate": "Rick Jasperse",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "12": {
         "dem_votes": 4778,
@@ -171,12 +150,11 @@
         "other_votes": 0,
         "total_votes": 26088,
         "margin_pct": 63.37013186139221,
-        "source_districts": [
-          12
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 12,
+        "dem_candidate": "Logan Johnson",
+        "rep_candidate": "Eddie Lumsden",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "13": {
         "dem_votes": 7555,
@@ -184,12 +162,11 @@
         "other_votes": 0,
         "total_votes": 24962,
         "margin_pct": 39.46799134684721,
-        "source_districts": [
-          13
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 13,
+        "dem_candidate": "Kevin Aronhalt",
+        "rep_candidate": "Katie Dempsey",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "14": {
         "dem_votes": 0,
@@ -197,14 +174,11 @@
         "other_votes": 0,
         "total_votes": 30460,
         "margin_pct": 100.0,
-        "source_districts": [
-          14
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          14
-        ]
+        "reported_district": 14,
+        "dem_candidate": "",
+        "rep_candidate": "Mitchell L. Scoggins",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "15": {
         "dem_votes": 0,
@@ -212,14 +186,11 @@
         "other_votes": 0,
         "total_votes": 25032,
         "margin_pct": 100.0,
-        "source_districts": [
-          15
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          15
-        ]
+        "reported_district": 15,
+        "dem_candidate": "",
+        "rep_candidate": "Matthew Gambill",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "16": {
         "dem_votes": 0,
@@ -227,14 +198,11 @@
         "other_votes": 0,
         "total_votes": 25296,
         "margin_pct": 100.0,
-        "source_districts": [
-          16
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          16
-        ]
+        "reported_district": 16,
+        "dem_candidate": "",
+        "rep_candidate": "Trey Kelley",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "17": {
         "dem_votes": 0,
@@ -257,14 +225,11 @@
         "other_votes": 0,
         "total_votes": 30101,
         "margin_pct": 100.0,
-        "source_districts": [
-          18
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          18
-        ]
+        "reported_district": 18,
+        "dem_candidate": "",
+        "rep_candidate": "Tyler Paul Smith",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "19": {
         "dem_votes": 12729,
@@ -286,14 +251,11 @@
         "other_votes": 0,
         "total_votes": 28540,
         "margin_pct": 100.0,
-        "source_districts": [
-          20
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          20
-        ]
+        "reported_district": 20,
+        "dem_candidate": "",
+        "rep_candidate": "Charlice Byrd",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "21": {
         "dem_votes": 9668,
@@ -301,12 +263,11 @@
         "other_votes": 0,
         "total_votes": 38645,
         "margin_pct": 49.96506663216457,
-        "source_districts": [
-          21
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 21,
+        "dem_candidate": "Mitchell Simmons",
+        "rep_candidate": "Brad Thomas",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "22": {
         "dem_votes": 12642,
@@ -327,14 +288,11 @@
         "other_votes": 0,
         "total_votes": 29402,
         "margin_pct": 100.0,
-        "source_districts": [
-          23
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          23
-        ]
+        "reported_district": 23,
+        "dem_candidate": "",
+        "rep_candidate": "Mandi Ballinger",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "24": {
         "dem_votes": 10044,
@@ -342,12 +300,11 @@
         "other_votes": 0,
         "total_votes": 30889,
         "margin_pct": 34.967140405969765,
-        "source_districts": [
-          24
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 24,
+        "dem_candidate": "Randye Dugan",
+        "rep_candidate": "Carter Barrett",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "25": {
         "dem_votes": 11979,
@@ -355,12 +312,11 @@
         "other_votes": 0,
         "total_votes": 30726,
         "margin_pct": 22.026947861745754,
-        "source_districts": [
-          25
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 25,
+        "dem_candidate": "Elaine Padgett",
+        "rep_candidate": "Todd Jones",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "26": {
         "dem_votes": 9191,
@@ -368,12 +324,11 @@
         "other_votes": 0,
         "total_votes": 31449,
         "margin_pct": 41.549810804795065,
-        "source_districts": [
-          26
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 26,
+        "dem_candidate": "Lakiea J. Bailey",
+        "rep_candidate": "Lauren Wylie McDonald, III",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "27": {
         "dem_votes": 0,
@@ -381,14 +336,11 @@
         "other_votes": 0,
         "total_votes": 30558,
         "margin_pct": 100.0,
-        "source_districts": [
-          27
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          27
-        ]
+        "reported_district": 27,
+        "dem_candidate": "",
+        "rep_candidate": "Lee Hawkins",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "28": {
         "dem_votes": 7350,
@@ -396,12 +348,11 @@
         "other_votes": 0,
         "total_votes": 33850,
         "margin_pct": 56.57311669128508,
-        "source_districts": [
-          28
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 28,
+        "dem_candidate": "Michael D. Henson",
+        "rep_candidate": "Brent Cox",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "29": {
         "dem_votes": 0,
@@ -409,14 +360,11 @@
         "other_votes": 0,
         "total_votes": 16007,
         "margin_pct": 100.0,
-        "source_districts": [
-          29
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          29
-        ]
+        "reported_district": 29,
+        "dem_candidate": "",
+        "rep_candidate": "Matt Dubnik",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "30": {
         "dem_votes": 9278,
@@ -424,12 +372,11 @@
         "other_votes": 0,
         "total_votes": 34365,
         "margin_pct": 46.00320093117998,
-        "source_districts": [
-          30
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 30,
+        "dem_candidate": "Kim Floria",
+        "rep_candidate": "Derrick McCollum",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "31": {
         "dem_votes": 0,
@@ -437,14 +384,11 @@
         "other_votes": 0,
         "total_votes": 30344,
         "margin_pct": 100.0,
-        "source_districts": [
-          31
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          31
-        ]
+        "reported_district": 31,
+        "dem_candidate": "",
+        "rep_candidate": "Emory West Dunahoo, Jr.",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "32": {
         "dem_votes": 0,
@@ -452,14 +396,11 @@
         "other_votes": 0,
         "total_votes": 27370,
         "margin_pct": 100.0,
-        "source_districts": [
-          32
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          32
-        ]
+        "reported_district": 32,
+        "dem_candidate": "",
+        "rep_candidate": "Chris Erwin",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "33": {
         "dem_votes": 0,
@@ -467,14 +408,11 @@
         "other_votes": 0,
         "total_votes": 29061,
         "margin_pct": 100.0,
-        "source_districts": [
-          33
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          33
-        ]
+        "reported_district": 33,
+        "dem_candidate": "",
+        "rep_candidate": "Alan Powell",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "34": {
         "dem_votes": 12823,
@@ -548,14 +486,11 @@
         "other_votes": 0,
         "total_votes": 25094,
         "margin_pct": -100.0,
-        "source_districts": [
-          38
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          38
-        ]
+        "reported_district": 38,
+        "dem_candidate": "David Wilkerson",
+        "rep_candidate": "",
+        "winner": "Democratic",
+        "winner_party": "DEM"
       },
       "39": {
         "dem_votes": 22774,
@@ -563,14 +498,11 @@
         "other_votes": 0,
         "total_votes": 22774,
         "margin_pct": -100.0,
-        "source_districts": [
-          39
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          39
-        ]
+        "reported_district": 39,
+        "dem_candidate": "Terry Cummings",
+        "rep_candidate": "",
+        "winner": "Democratic",
+        "winner_party": "DEM"
       },
       "40": {
         "dem_votes": 24647,
@@ -595,12 +527,11 @@
         "other_votes": 0,
         "total_votes": 21822,
         "margin_pct": -40.042159288791126,
-        "source_districts": [
-          41
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 41,
+        "dem_candidate": "Michael Smith",
+        "rep_candidate": "Andrea Smith",
+        "winner": "Democratic",
+        "winner_party": "DEM"
       },
       "42": {
         "dem_votes": 16973,
@@ -640,12 +571,11 @@
         "other_votes": 0,
         "total_votes": 33787,
         "margin_pct": 13.747891200757687,
-        "source_districts": [
-          44
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 44,
+        "dem_candidate": "Danielle Bell",
+        "rep_candidate": "Don L. Parsons",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "45": {
         "dem_votes": 16027,
@@ -653,12 +583,11 @@
         "other_votes": 0,
         "total_votes": 37677,
         "margin_pct": 14.924224327839266,
-        "source_districts": [
-          45
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 45,
+        "dem_candidate": "Eric Castater",
+        "rep_candidate": "Sharon Cooper",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "46": {
         "dem_votes": 15274,
@@ -666,12 +595,11 @@
         "other_votes": 0,
         "total_votes": 37149,
         "margin_pct": 17.76898436027888,
-        "source_districts": [
-          46
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 46,
+        "dem_candidate": "Micheal Garza",
+        "rep_candidate": "John Carson",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "47": {
         "dem_votes": 12189,
@@ -679,12 +607,11 @@
         "other_votes": 0,
         "total_votes": 31726,
         "margin_pct": 23.16081447393305,
-        "source_districts": [
-          47
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 47,
+        "dem_candidate": "Debra Shigley",
+        "rep_candidate": "Jan Jones",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "48": {
         "dem_votes": 14954,
@@ -692,12 +619,11 @@
         "other_votes": 0,
         "total_votes": 33137,
         "margin_pct": 9.744394483507861,
-        "source_districts": [
-          48
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 48,
+        "dem_candidate": "Laura Murvartian",
+        "rep_candidate": "Scott Hilton",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "49": {
         "dem_votes": 14937,
@@ -705,12 +631,11 @@
         "other_votes": 0,
         "total_votes": 36881,
         "margin_pct": 18.99894254494184,
-        "source_districts": [
-          49
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 49,
+        "dem_candidate": "Grace Demit",
+        "rep_candidate": "Chuck Martin",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "50": {
         "dem_votes": 15868,
@@ -718,12 +643,11 @@
         "other_votes": 0,
         "total_votes": 28669,
         "margin_pct": -10.697966444591719,
-        "source_districts": [
-          50
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 50,
+        "dem_candidate": "Michelle Au",
+        "rep_candidate": "Narender Reddy",
+        "winner": "Democratic",
+        "winner_party": "DEM"
       },
       "51": {
         "dem_votes": 16558,
@@ -731,12 +655,11 @@
         "other_votes": 0,
         "total_votes": 28517,
         "margin_pct": -16.12722235859312,
-        "source_districts": [
-          51
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 51,
+        "dem_candidate": "Esther Panitch",
+        "rep_candidate": "Derek Keith Gettmann",
+        "winner": "Democratic",
+        "winner_party": "DEM"
       },
       "52": {
         "dem_votes": 18196,
@@ -744,12 +667,11 @@
         "other_votes": 0,
         "total_votes": 29517,
         "margin_pct": -23.291662431818953,
-        "source_districts": [
-          52
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 52,
+        "dem_candidate": "Shea Roberts",
+        "rep_candidate": "Robert Brandon McNeily",
+        "winner": "Democratic",
+        "winner_party": "DEM"
       },
       "53": {
         "dem_votes": 16926,
@@ -757,12 +679,11 @@
         "other_votes": 0,
         "total_votes": 35203,
         "margin_pct": 3.8377411016106584,
-        "source_districts": [
-          53
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 53,
+        "dem_candidate": "Susie Greenberg",
+        "rep_candidate": "Deborah Silcox",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "54": {
         "dem_votes": 17950,
@@ -770,12 +691,11 @@
         "other_votes": 0,
         "total_votes": 30082,
         "margin_pct": -19.340469383684596,
-        "source_districts": [
-          54
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 54,
+        "dem_candidate": "Betsy Holland",
+        "rep_candidate": "Samantha \"Sam\" Brown Parks",
+        "winner": "Democratic",
+        "winner_party": "DEM"
       },
       "55": {
         "dem_votes": 21801,
@@ -846,12 +766,11 @@
         "other_votes": 0,
         "total_votes": 25160,
         "margin_pct": -81.62162162162163,
-        "source_districts": [
-          59
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 59,
+        "dem_candidate": "Phil Olaleye",
+        "rep_candidate": "Maurice Mpayamaguru",
+        "winner": "Democratic",
+        "winner_party": "DEM"
       },
       "60": {
         "dem_votes": 23343,
@@ -896,14 +815,11 @@
         "other_votes": 0,
         "total_votes": 24766,
         "margin_pct": -100.0,
-        "source_districts": [
-          62
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          62
-        ]
+        "reported_district": 62,
+        "dem_candidate": "Tanya F. Miller",
+        "rep_candidate": "",
+        "winner": "Democratic",
+        "winner_party": "DEM"
       },
       "63": {
         "dem_votes": 22266,
@@ -911,14 +827,11 @@
         "other_votes": 0,
         "total_votes": 22266,
         "margin_pct": -100.0,
-        "source_districts": [
-          63
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          63
-        ]
+        "reported_district": 63,
+        "dem_candidate": "Kim Joy Schofield",
+        "rep_candidate": "",
+        "winner": "Democratic",
+        "winner_party": "DEM"
       },
       "64": {
         "dem_votes": 13759,
@@ -973,12 +886,11 @@
         "other_votes": 0,
         "total_votes": 29516,
         "margin_pct": -32.985499390161266,
-        "source_districts": [
-          67
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 67,
+        "dem_candidate": "Lydia Glaize",
+        "rep_candidate": "Matthew Hammett",
+        "winner": "Democratic",
+        "winner_party": "DEM"
       },
       "68": {
         "dem_votes": 24205,
@@ -986,14 +898,11 @@
         "other_votes": 0,
         "total_votes": 24205,
         "margin_pct": -100.0,
-        "source_districts": [
-          68
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          68
-        ]
+        "reported_district": 68,
+        "dem_candidate": "Derrick L. Jackson",
+        "rep_candidate": "",
+        "winner": "Democratic",
+        "winner_party": "DEM"
       },
       "69": {
         "dem_votes": 27191,
@@ -1001,14 +910,11 @@
         "other_votes": 0,
         "total_votes": 27191,
         "margin_pct": -100.0,
-        "source_districts": [
-          69
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          69
-        ]
+        "reported_district": 69,
+        "dem_candidate": "Debra Bazemore",
+        "rep_candidate": "",
+        "winner": "Democratic",
+        "winner_party": "DEM"
       },
       "70": {
         "dem_votes": 10166,
@@ -1016,12 +922,11 @@
         "other_votes": 0,
         "total_votes": 27763,
         "margin_pct": 26.76583942657494,
-        "source_districts": [
-          70
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 70,
+        "dem_candidate": "Diane Boulai",
+        "rep_candidate": "Lynn Smith",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "71": {
         "dem_votes": 10092,
@@ -1029,12 +934,11 @@
         "other_votes": 0,
         "total_votes": 30534,
         "margin_pct": 33.89663981135783,
-        "source_districts": [
-          71
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 71,
+        "dem_candidate": "Kwasi Hudson",
+        "rep_candidate": "Justin 'Jutt' Howard",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "72": {
         "dem_votes": 6909,
@@ -1042,12 +946,11 @@
         "other_votes": 0,
         "total_votes": 28190,
         "margin_pct": 50.982617949627524,
-        "source_districts": [
-          72
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 72,
+        "dem_candidate": "Rodney Ross Moore",
+        "rep_candidate": "David Huddleston",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "73": {
         "dem_votes": 12436,
@@ -1055,12 +958,11 @@
         "other_votes": 0,
         "total_votes": 37547,
         "margin_pct": 33.757690361413694,
-        "source_districts": [
-          73
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 73,
+        "dem_candidate": "Tom Thomason",
+        "rep_candidate": "Josh Bonner",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "74": {
         "dem_votes": 14216,
@@ -1084,14 +986,11 @@
         "other_votes": 0,
         "total_votes": 20971,
         "margin_pct": -100.0,
-        "source_districts": [
-          75
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          75
-        ]
+        "reported_district": 75,
+        "dem_candidate": "Eric W. Bell, II",
+        "rep_candidate": "",
+        "winner": "Democratic",
+        "winner_party": "DEM"
       },
       "76": {
         "dem_votes": 20380,
@@ -1099,14 +998,11 @@
         "other_votes": 0,
         "total_votes": 20380,
         "margin_pct": -100.0,
-        "source_districts": [
-          76
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          76
-        ]
+        "reported_district": 76,
+        "dem_candidate": "Sandra Givens Scott",
+        "rep_candidate": "",
+        "winner": "Democratic",
+        "winner_party": "DEM"
       },
       "77": {
         "dem_votes": 18552,
@@ -1114,14 +1010,11 @@
         "other_votes": 0,
         "total_votes": 18552,
         "margin_pct": -100.0,
-        "source_districts": [
-          77
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          77
-        ]
+        "reported_district": 77,
+        "dem_candidate": "Rhonda Burnough",
+        "rep_candidate": "",
+        "winner": "Democratic",
+        "winner_party": "DEM"
       },
       "78": {
         "dem_votes": 24779,
@@ -1146,14 +1039,11 @@
         "other_votes": 0,
         "total_votes": 16118,
         "margin_pct": -100.0,
-        "source_districts": [
-          79
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          79
-        ]
+        "reported_district": 79,
+        "dem_candidate": "Yasmin Neal",
+        "rep_candidate": "",
+        "winner": "Democratic",
+        "winner_party": "DEM"
       },
       "80": {
         "dem_votes": 15457,
@@ -1161,12 +1051,11 @@
         "other_votes": 0,
         "total_votes": 25930,
         "margin_pct": -19.220979560354802,
-        "source_districts": [
-          80
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 80,
+        "dem_candidate": "Long Tran",
+        "rep_candidate": "Brian Anderson",
+        "winner": "Democratic",
+        "winner_party": "DEM"
       },
       "81": {
         "dem_votes": 19981,
@@ -1455,14 +1344,11 @@
         "other_votes": 0,
         "total_votes": 13524,
         "margin_pct": -100.0,
-        "source_districts": [
-          96
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          96
-        ]
+        "reported_district": 96,
+        "dem_candidate": "Arlene Beckles",
+        "rep_candidate": "",
+        "winner": "Democratic",
+        "winner_party": "DEM"
       },
       "97": {
         "dem_votes": 14536,
@@ -1470,12 +1356,11 @@
         "other_votes": 0,
         "total_votes": 24703,
         "margin_pct": -17.68611099866413,
-        "source_districts": [
-          97
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 97,
+        "dem_candidate": "Ruwa Romman",
+        "rep_candidate": "Michael Allen Corbin",
+        "winner": "Democratic",
+        "winner_party": "DEM"
       },
       "98": {
         "dem_votes": 9283,
@@ -1483,14 +1368,11 @@
         "other_votes": 0,
         "total_votes": 9283,
         "margin_pct": -100.0,
-        "source_districts": [
-          98
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          98
-        ]
+        "reported_district": 98,
+        "dem_candidate": "Marvin Lim",
+        "rep_candidate": "",
+        "winner": "Democratic",
+        "winner_party": "DEM"
       },
       "99": {
         "dem_votes": 14191,
@@ -1498,12 +1380,11 @@
         "other_votes": 0,
         "total_votes": 29003,
         "margin_pct": 2.141157811260904,
-        "source_districts": [
-          99
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 99,
+        "dem_candidate": "Michelle Kang",
+        "rep_candidate": "Matt Reeves",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "100": {
         "dem_votes": 11833,
@@ -1511,12 +1392,11 @@
         "other_votes": 0,
         "total_votes": 31453,
         "margin_pct": 24.757574794137284,
-        "source_districts": [
-          100
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 100,
+        "dem_candidate": "Jennifer Ambler",
+        "rep_candidate": "David Clark",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "101": {
         "dem_votes": 14973,
@@ -1556,12 +1436,11 @@
         "other_votes": 0,
         "total_votes": 30112,
         "margin_pct": 21.094580233793835,
-        "source_districts": [
-          103
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 103,
+        "dem_candidate": "Chris Luchey",
+        "rep_candidate": "Soo Hong",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "104": {
         "dem_votes": 0,
@@ -1569,14 +1448,11 @@
         "other_votes": 0,
         "total_votes": 25164,
         "margin_pct": 100.0,
-        "source_districts": [
-          104
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          104
-        ]
+        "reported_district": 104,
+        "dem_candidate": "",
+        "rep_candidate": "Chuck Efstration",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "105": {
         "dem_votes": 15768,
@@ -1834,14 +1710,11 @@
         "other_votes": 0,
         "total_votes": 26957,
         "margin_pct": 100.0,
-        "source_districts": [
-          119
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          119
-        ]
+        "reported_district": 119,
+        "dem_candidate": "",
+        "rep_candidate": "Holt Persinger",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "120": {
         "dem_votes": 12156,
@@ -1849,12 +1722,11 @@
         "other_votes": 0,
         "total_votes": 31404,
         "margin_pct": 22.58311043179213,
-        "source_districts": [
-          120
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 120,
+        "dem_candidate": "Andrew Ferguson",
+        "rep_candidate": "Houston Gaines",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "121": {
         "dem_votes": 12567,
@@ -1862,12 +1734,11 @@
         "other_votes": 0,
         "total_votes": 32331,
         "margin_pct": 22.26036930500139,
-        "source_districts": [
-          121
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 121,
+        "dem_candidate": "Eric Martin Gisler",
+        "rep_candidate": "Marcus A. Wiedower",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "122": {
         "dem_votes": 17410,
@@ -1875,14 +1746,11 @@
         "other_votes": 0,
         "total_votes": 17410,
         "margin_pct": -100.0,
-        "source_districts": [
-          122
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          122
-        ]
+        "reported_district": 122,
+        "dem_candidate": "Spencer Frye",
+        "rep_candidate": "",
+        "winner": "Democratic",
+        "winner_party": "DEM"
       },
       "123": {
         "dem_votes": 8367,
@@ -1890,12 +1758,11 @@
         "other_votes": 0,
         "total_votes": 31241,
         "margin_pct": 46.4357735027688,
-        "source_districts": [
-          123
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 123,
+        "dem_candidate": "Hope S. Beard",
+        "rep_candidate": "Rob Leverett",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "124": {
         "dem_votes": 11913,
@@ -1903,12 +1770,11 @@
         "other_votes": 0,
         "total_votes": 34775,
         "margin_pct": 31.48526240115025,
-        "source_districts": [
-          124
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 124,
+        "dem_candidate": "Melanie M. Miller",
+        "rep_candidate": "Trey Rhodes",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "125": {
         "dem_votes": 11194,
@@ -1916,12 +1782,11 @@
         "other_votes": 0,
         "total_votes": 31535,
         "margin_pct": 29.005866497542414,
-        "source_districts": [
-          125
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 125,
+        "dem_candidate": "Kay Turner",
+        "rep_candidate": "Gary Richardson",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "126": {
         "dem_votes": 15465,
@@ -1929,12 +1794,11 @@
         "other_votes": 0,
         "total_votes": 26699,
         "margin_pct": -15.847035469493239,
-        "source_districts": [
-          126
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 126,
+        "dem_candidate": "L.C. Myles, Jr.",
+        "rep_candidate": "William C. Harris",
+        "winner": "Democratic",
+        "winner_party": "DEM"
       },
       "127": {
         "dem_votes": 0,
@@ -1942,14 +1806,11 @@
         "other_votes": 0,
         "total_votes": 25538,
         "margin_pct": 100.0,
-        "source_districts": [
-          127
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          127
-        ]
+        "reported_district": 127,
+        "dem_candidate": "",
+        "rep_candidate": "Mark Newton",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "128": {
         "dem_votes": 13926,
@@ -1957,12 +1818,11 @@
         "other_votes": 0,
         "total_votes": 27804,
         "margin_pct": -0.17263703064307295,
-        "source_districts": [
-          128
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 128,
+        "dem_candidate": "Mack Jackson",
+        "rep_candidate": "Tracy Wheeler",
+        "winner": "Democratic",
+        "winner_party": "DEM"
       },
       "129": {
         "dem_votes": 17008,
@@ -1970,14 +1830,11 @@
         "other_votes": 0,
         "total_votes": 17008,
         "margin_pct": -100.0,
-        "source_districts": [
-          129
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          129
-        ]
+        "reported_district": 129,
+        "dem_candidate": "Karlton L. Howard",
+        "rep_candidate": "",
+        "winner": "Democratic",
+        "winner_party": "DEM"
       },
       "130": {
         "dem_votes": 18775,
@@ -1985,14 +1842,11 @@
         "other_votes": 0,
         "total_votes": 18775,
         "margin_pct": -100.0,
-        "source_districts": [
-          130
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          130
-        ]
+        "reported_district": 130,
+        "dem_candidate": "Lynn Gladney",
+        "rep_candidate": "",
+        "winner": "Democratic",
+        "winner_party": "DEM"
       },
       "131": {
         "dem_votes": 11466,
@@ -2000,12 +1854,11 @@
         "other_votes": 0,
         "total_votes": 32817,
         "margin_pct": 30.12158332571533,
-        "source_districts": [
-          131
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 131,
+        "dem_candidate": "Heather Rose White",
+        "rep_candidate": "Rob Clifton",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "132": {
         "dem_votes": 19198,
@@ -2013,14 +1866,11 @@
         "other_votes": 0,
         "total_votes": 19198,
         "margin_pct": -100.0,
-        "source_districts": [
-          132
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          132
-        ]
+        "reported_district": 132,
+        "dem_candidate": "Brian L. Prince",
+        "rep_candidate": "",
+        "winner": "Democratic",
+        "winner_party": "DEM"
       },
       "133": {
         "dem_votes": 10544,
@@ -2076,12 +1926,11 @@
         "other_votes": 0,
         "total_votes": 32908,
         "margin_pct": 36.89680320894615,
-        "source_districts": [
-          136
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 136,
+        "dem_candidate": "Jeff Lowe",
+        "rep_candidate": "David Jenkins",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "137": {
         "dem_votes": 16108,
@@ -2089,12 +1938,11 @@
         "other_votes": 0,
         "total_votes": 26989,
         "margin_pct": -19.3671495794583,
-        "source_districts": [
-          137
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 137,
+        "dem_candidate": "Debbie G. Buckner",
+        "rep_candidate": "Stephen Acorn",
+        "winner": "Democratic",
+        "winner_party": "DEM"
       },
       "138": {
         "dem_votes": 0,
@@ -2102,14 +1950,11 @@
         "other_votes": 0,
         "total_votes": 28129,
         "margin_pct": 100.0,
-        "source_districts": [
-          138
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          138
-        ]
+        "reported_district": 138,
+        "dem_candidate": "",
+        "rep_candidate": "Vance C. Smith, Jr.",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "139": {
         "dem_votes": 10665,
@@ -2117,12 +1962,11 @@
         "other_votes": 0,
         "total_votes": 29734,
         "margin_pct": 28.263940270397526,
-        "source_districts": [
-          139
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 139,
+        "dem_candidate": "Carl Sprayberry",
+        "rep_candidate": "Carmen Rice",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "140": {
         "dem_votes": 12939,
@@ -2130,14 +1974,11 @@
         "other_votes": 0,
         "total_votes": 12939,
         "margin_pct": -100.0,
-        "source_districts": [
-          140
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          140
-        ]
+        "reported_district": 140,
+        "dem_candidate": "Tremaine Teddy Reese",
+        "rep_candidate": "",
+        "winner": "Democratic",
+        "winner_party": "DEM"
       },
       "141": {
         "dem_votes": 18479,
@@ -2145,14 +1986,11 @@
         "other_votes": 0,
         "total_votes": 18479,
         "margin_pct": -100.0,
-        "source_districts": [
-          141
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          141
-        ]
+        "reported_district": 141,
+        "dem_candidate": "Carolyn F. Hugley",
+        "rep_candidate": "",
+        "winner": "Democratic",
+        "winner_party": "DEM"
       },
       "142": {
         "dem_votes": 16244,
@@ -2224,14 +2062,11 @@
         "other_votes": 0,
         "total_votes": 27658,
         "margin_pct": 100.0,
-        "source_districts": [
-          146
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          146
-        ]
+        "reported_district": 146,
+        "dem_candidate": "",
+        "rep_candidate": "Shaw Blackmon",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "147": {
         "dem_votes": 12237,
@@ -2253,14 +2088,11 @@
         "other_votes": 0,
         "total_votes": 22686,
         "margin_pct": 100.0,
-        "source_districts": [
-          148
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          148
-        ]
+        "reported_district": 148,
+        "dem_candidate": "",
+        "rep_candidate": "Noel W. Williams, Jr.",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "149": {
         "dem_votes": 0,
@@ -2268,14 +2100,11 @@
         "other_votes": 0,
         "total_votes": 21374,
         "margin_pct": 100.0,
-        "source_districts": [
-          133
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          133
-        ]
+        "reported_district": 133,
+        "dem_candidate": "",
+        "rep_candidate": "Danny Mathis",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "150": {
         "dem_votes": 11892,
@@ -2283,12 +2112,11 @@
         "other_votes": 0,
         "total_votes": 22335,
         "margin_pct": -6.487575554063129,
-        "source_districts": [
-          150
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 150,
+        "dem_candidate": "Patty Marie Stinson",
+        "rep_candidate": "Cary Moore",
+        "winner": "Democratic",
+        "winner_party": "DEM"
       },
       "151": {
         "dem_votes": 0,
@@ -2296,14 +2124,11 @@
         "other_votes": 0,
         "total_votes": 18992,
         "margin_pct": 100.0,
-        "source_districts": [
-          151
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          151
-        ]
+        "reported_district": 151,
+        "dem_candidate": "",
+        "rep_candidate": "Mike Cheokas",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "152": {
         "dem_votes": 0,
@@ -2311,14 +2136,11 @@
         "other_votes": 0,
         "total_votes": 25258,
         "margin_pct": 100.0,
-        "source_districts": [
-          152
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          152
-        ]
+        "reported_district": 152,
+        "dem_candidate": "",
+        "rep_candidate": "William J. 'Bill' Yearta",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "153": {
         "dem_votes": 14014,
@@ -2326,12 +2148,11 @@
         "other_votes": 0,
         "total_votes": 20889,
         "margin_pct": -34.17588204318062,
-        "source_districts": [
-          153
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 153,
+        "dem_candidate": "David Sampson",
+        "rep_candidate": "Brenda Battle",
+        "winner": "Democratic",
+        "winner_party": "DEM"
       },
       "154": {
         "dem_votes": 0,
@@ -2339,14 +2160,11 @@
         "other_votes": 0,
         "total_votes": 20680,
         "margin_pct": 100.0,
-        "source_districts": [
-          154
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          154
-        ]
+        "reported_district": 154,
+        "dem_candidate": "",
+        "rep_candidate": "Gerald E. Greene",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "155": {
         "dem_votes": 0,
@@ -2354,14 +2172,11 @@
         "other_votes": 0,
         "total_votes": 22913,
         "margin_pct": 100.0,
-        "source_districts": [
-          155
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          155
-        ]
+        "reported_district": 155,
+        "dem_candidate": "",
+        "rep_candidate": "Matt Hatchett",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "156": {
         "dem_votes": 0,
@@ -2369,14 +2184,11 @@
         "other_votes": 0,
         "total_votes": 19605,
         "margin_pct": 100.0,
-        "source_districts": [
-          156
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          156
-        ]
+        "reported_district": 156,
+        "dem_candidate": "",
+        "rep_candidate": "Leesa Hagan",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "157": {
         "dem_votes": 0,
@@ -2384,14 +2196,11 @@
         "other_votes": 0,
         "total_votes": 19664,
         "margin_pct": 100.0,
-        "source_districts": [
-          157
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          157
-        ]
+        "reported_district": 157,
+        "dem_candidate": "",
+        "rep_candidate": "William 'Bill' Werkheiser",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "158": {
         "dem_votes": 6711,
@@ -2399,12 +2208,11 @@
         "other_votes": 0,
         "total_votes": 24759,
         "margin_pct": 45.78940991154732,
-        "source_districts": [
-          158
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 158,
+        "dem_candidate": "Madeline Ryan Smith",
+        "rep_candidate": "Butch Parrish",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "159": {
         "dem_votes": 0,
@@ -2412,14 +2220,11 @@
         "other_votes": 0,
         "total_votes": 26319,
         "margin_pct": 100.0,
-        "source_districts": [
-          159
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          159
-        ]
+        "reported_district": 159,
+        "dem_candidate": "",
+        "rep_candidate": "Jon G. Burns",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "160": {
         "dem_votes": 0,
@@ -2427,14 +2232,11 @@
         "other_votes": 0,
         "total_votes": 19745,
         "margin_pct": 100.0,
-        "source_districts": [
-          160
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          160
-        ]
+        "reported_district": 160,
+        "dem_candidate": "",
+        "rep_candidate": "Lehman Franklin",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "161": {
         "dem_votes": 0,
@@ -2442,14 +2244,11 @@
         "other_votes": 0,
         "total_votes": 23751,
         "margin_pct": 100.0,
-        "source_districts": [
-          161
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          161
-        ]
+        "reported_district": 161,
+        "dem_candidate": "",
+        "rep_candidate": "Bill Hitchens",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "162": {
         "dem_votes": 16032,
@@ -2457,12 +2256,11 @@
         "other_votes": 0,
         "total_votes": 24218,
         "margin_pct": -32.39739037079858,
-        "source_districts": [
-          162
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 162,
+        "dem_candidate": "Carl W. Gilliard",
+        "rep_candidate": "Keith Padgett",
+        "winner": "Democratic",
+        "winner_party": "DEM"
       },
       "163": {
         "dem_votes": 20697,
@@ -2470,14 +2268,11 @@
         "other_votes": 0,
         "total_votes": 20697,
         "margin_pct": -100.0,
-        "source_districts": [
-          163
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          163
-        ]
+        "reported_district": 163,
+        "dem_candidate": "Anne Allen Westbrook",
+        "rep_candidate": "",
+        "winner": "Democratic",
+        "winner_party": "DEM"
       },
       "164": {
         "dem_votes": 0,
@@ -2485,14 +2280,11 @@
         "other_votes": 0,
         "total_votes": 24073,
         "margin_pct": 100.0,
-        "source_districts": [
-          164
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          164
-        ]
+        "reported_district": 164,
+        "dem_candidate": "",
+        "rep_candidate": "Ron Stephens",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "165": {
         "dem_votes": 21840,
@@ -2500,14 +2292,11 @@
         "other_votes": 0,
         "total_votes": 21840,
         "margin_pct": -100.0,
-        "source_districts": [
-          165
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          165
-        ]
+        "reported_district": 165,
+        "dem_candidate": "Edna Jackson",
+        "rep_candidate": "",
+        "winner": "Democratic",
+        "winner_party": "DEM"
       },
       "166": {
         "dem_votes": 11237,
@@ -2515,12 +2304,11 @@
         "other_votes": 0,
         "total_votes": 39653,
         "margin_pct": 43.32332988676771,
-        "source_districts": [
-          166
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 166,
+        "dem_candidate": "Gay Fortson",
+        "rep_candidate": "Jesse L. Petrea",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "167": {
         "dem_votes": 8375,
@@ -2528,12 +2316,11 @@
         "other_votes": 0,
         "total_votes": 28455,
         "margin_pct": 41.135125636970656,
-        "source_districts": [
-          167
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 167,
+        "dem_candidate": "Rebekah Moore",
+        "rep_candidate": "Buddy Deloach",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "168": {
         "dem_votes": 18106,
@@ -2541,14 +2328,11 @@
         "other_votes": 0,
         "total_votes": 18106,
         "margin_pct": -100.0,
-        "source_districts": [
-          168
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          168
-        ]
+        "reported_district": 168,
+        "dem_candidate": "Al Williams",
+        "rep_candidate": "",
+        "winner": "Democratic",
+        "winner_party": "DEM"
       },
       "169": {
         "dem_votes": 5799,
@@ -2556,12 +2340,11 @@
         "other_votes": 0,
         "total_votes": 22965,
         "margin_pct": 49.49706074461137,
-        "source_districts": [
-          169
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 169,
+        "dem_candidate": "Theresa R. Rewis",
+        "rep_candidate": "Angie O'Steen",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "170": {
         "dem_votes": 0,
@@ -2569,14 +2352,11 @@
         "other_votes": 0,
         "total_votes": 20743,
         "margin_pct": 100.0,
-        "source_districts": [
-          170
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          170
-        ]
+        "reported_district": 170,
+        "dem_candidate": "",
+        "rep_candidate": "Jaclyn Dixon Ford",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "171": {
         "dem_votes": 0,
@@ -2584,14 +2364,11 @@
         "other_votes": 0,
         "total_votes": 19633,
         "margin_pct": 100.0,
-        "source_districts": [
-          171
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          171
-        ]
+        "reported_district": 171,
+        "dem_candidate": "",
+        "rep_candidate": "Joe Campbell",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "172": {
         "dem_votes": 0,
@@ -2599,14 +2376,11 @@
         "other_votes": 0,
         "total_votes": 19258,
         "margin_pct": 100.0,
-        "source_districts": [
-          172
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          172
-        ]
+        "reported_district": 172,
+        "dem_candidate": "",
+        "rep_candidate": "Charles 'Chas' Cannon",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "173": {
         "dem_votes": 8984,
@@ -2614,12 +2388,11 @@
         "other_votes": 0,
         "total_votes": 26017,
         "margin_pct": 30.93746396586847,
-        "source_districts": [
-          173
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 173,
+        "dem_candidate": "Theresa Thomas",
+        "rep_candidate": "Darlene K. Taylor",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "174": {
         "dem_votes": 0,
@@ -2627,14 +2400,11 @@
         "other_votes": 0,
         "total_votes": 22251,
         "margin_pct": 100.0,
-        "source_districts": [
-          174
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          174
-        ]
+        "reported_district": 174,
+        "dem_candidate": "",
+        "rep_candidate": "John Corbett",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "175": {
         "dem_votes": 8070,
@@ -2642,12 +2412,11 @@
         "other_votes": 0,
         "total_votes": 28765,
         "margin_pct": 43.89014427255345,
-        "source_districts": [
-          175
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 175,
+        "dem_candidate": "Anissa Knight Wiseman",
+        "rep_candidate": "John LaHood",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "176": {
         "dem_votes": 0,
@@ -2655,14 +2424,11 @@
         "other_votes": 0,
         "total_votes": 19358,
         "margin_pct": 100.0,
-        "source_districts": [
-          176
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          176
-        ]
+        "reported_district": 176,
+        "dem_candidate": "",
+        "rep_candidate": "James D. Burchett",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "177": {
         "dem_votes": 11400,
@@ -2670,12 +2436,11 @@
         "other_votes": 0,
         "total_votes": 18354,
         "margin_pct": -24.22360248447205,
-        "source_districts": [
-          177
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 177,
+        "dem_candidate": "Dexter Sharper",
+        "rep_candidate": "Clay Griner",
+        "winner": "Democratic",
+        "winner_party": "DEM"
       },
       "178": {
         "dem_votes": 0,
@@ -2683,14 +2448,11 @@
         "other_votes": 0,
         "total_votes": 24660,
         "margin_pct": 100.0,
-        "source_districts": [
-          178
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          178
-        ]
+        "reported_district": 178,
+        "dem_candidate": "",
+        "rep_candidate": "Steven Meeks",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "179": {
         "dem_votes": 0,
@@ -2698,14 +2460,11 @@
         "other_votes": 0,
         "total_votes": 22336,
         "margin_pct": 100.0,
-        "source_districts": [
-          179
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": [
-          179
-        ]
+        "reported_district": 179,
+        "dem_candidate": "",
+        "rep_candidate": "Rick Townsend",
+        "winner": "Republican",
+        "winner_party": "REP"
       },
       "180": {
         "dem_votes": 8680,
@@ -2713,12 +2472,11 @@
         "other_votes": 0,
         "total_votes": 28320,
         "margin_pct": 38.70056497175141,
-        "source_districts": [
-          180
-        ],
-        "dem_candidate": "Democratic",
-        "rep_candidate": "Republican",
-        "uncontested_sources": []
+        "reported_district": 180,
+        "dem_candidate": "Defonsio Daniels",
+        "rep_candidate": "Steven Sainz",
+        "winner": "Republican",
+        "winner_party": "REP"
       }
     }
   }
