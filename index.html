@@ -10895,8 +10895,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Cache destroyer token for static data requests.
     // Bump this value when you want browsers/CDNs to fetch fresh files immediately.
-    const DATA_CACHE_BUSTER = '2026-12-18-district-races-v1';
-    const APP_BUILD_ID = '2026-12-18-district-races-v1';
+    const DATA_CACHE_BUSTER = '2026-12-18-district-races-v3';
+    const APP_BUILD_ID = '2026-12-18-district-races-v3';
 
     function withCacheBuster(path) {
       const p = (path || '').toString().trim();
@@ -19413,6 +19413,18 @@ document.addEventListener('DOMContentLoaded', function() {
       if (districtSliceCache.has(cacheKey)) return districtSliceCache.get(cacheKey);
       if (districtSliceInflight.has(cacheKey)) return districtSliceInflight.get(cacheKey);
 
+      // Read the same 2022-lines House series for the picker, shifts and tooltips.
+      if (linesYear === 2022 && scope === 'congressional' && contestType === 'us_house' &&
+          [2024, 2026].includes(Number(year))) {
+        const series = await loadDistrictSlice(scope, contestType, 2022, linesYear).catch(() => null);
+        const estimate = series?.estimates?.[year];
+        if (estimate?.general?.results && Number(estimate.meta?.year) === Number(year)) {
+          districtSliceCache.set(cacheKey, estimate);
+          return estimate;
+        }
+        // Older deployments can still serve the individual year files.
+      }
+
       const p = atlasPerf(`slice.district:${cacheKey}`, async () => {
 
         const candidatePaths = getPreferredDistrictSlicePaths(scope, contestType, year, linesYear);
@@ -27553,12 +27565,14 @@ document.addEventListener('DOMContentLoaded', function() {
         winnerName,
         winnerParty,
         marginPct: Math.abs(signedMarginPct),
-        winnerLineText: marginCall?.text || '',
+        winnerLineText: estimated
+          ? (demVotes === repVotes ? 'Tie' : `${repVotes > demVotes ? 'R' : 'D'}+${formatMarginPctForDisplay(marginPctDisplayValue(repVotes, demVotes, totalVotes))}%`)
+          : marginCall?.text || '',
         prevSignedMarginPct: prevSignedForFlip,
         currentSignedMarginPct: signedMarginPct,
         flipYearLabel: prevYearForFlip,
         districtType: subtitleByScope,
-        showWinnerLine: !estimated && !(currentVizMode === 'demographics' && _demoHTML),
+        showWinnerLine: !(currentVizMode === 'demographics' && _demoHTML),
         shiftLineText: Number.isFinite(shiftDelta) ? formatShiftLabel(shiftDelta) : '',
         shiftToneClass: shiftClass,
         shiftYearLabel: (prevYearForFlip && year) ? `${prevYearForFlip}→${year}` : '',

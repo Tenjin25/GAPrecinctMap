@@ -569,6 +569,23 @@
     {
       "scope": "congressional",
       "contest_type": "us_house",
+      "year": 2022,
+      "district_lines_year": 2022,
+      "status": "reported",
+      "source": "Data/export-2022NovGen.json",
+      "generated_by": "scripts/build_district_races.py",
+      "file": "congressional_us_house_2022.json",
+      "rows": 14,
+      "districts": 14,
+      "major_party_contested": true,
+      "total_votes": 3907972,
+      "dem_total": 1863870,
+      "rep_total": 2044102,
+      "other_total": 0
+    },
+    {
+      "scope": "congressional",
+      "contest_type": "us_house",
       "year": 2024,
       "district_lines_year": 2022,
       "status": "estimated",

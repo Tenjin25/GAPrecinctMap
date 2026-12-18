@@ -53,6 +53,9 @@ def build(blocks, race, year, raw):
     rows["party"] = rows.party.str[:3].str.upper().map({"DEM":"dem","REP":"rep"}).fillna("other")
     direct = rows.groupby(["src", "party"]).votes.sum().unstack(fill_value=0).reindex(columns=PARTIES, fill_value=0)
     assert set(direct.index) == set(range(1, n+1))
+    if year == 2022:
+        write_results(scope, contest, year, 2022, direct, direct, rows)
+        return
     points = blocks.assign(src=assignment(current), dst=assignment(old))
     assert points[["src","dst"]].notna().all().all()
     if year == 2026:
@@ -74,44 +77,79 @@ def build(blocks, race, year, raw):
                     cross.loc[src, party] = rounded(w, total)
         cross = cross[PARTIES]
     pd.testing.assert_frame_equal(cross.groupby(level=0).sum(), direct, check_names=False, check_dtype=False)
-    for lines, table in [(2022, cross.groupby(level=1).sum()), (2024, direct)]:
-        assert len(table) == n
-        estimated = lines == 2022
-        output = {}
-        for district, counts in table.iterrows():
-            d, r, o = map(int, counts)
-            total = d+r+o
-            row = dict(dem_votes=d, rep_votes=r, other_votes=o, total_votes=total,
-                       margin_pct=100*(r-d)/total if total else 0)
-            if estimated:
-                contributions = cross.xs(district, level=1)
-                sources = contributions.index[contributions.sum(axis=1)>0].tolist()
-                row.update(source_districts=sources, dem_candidate="Democratic", rep_candidate="Republican",
-                           uncontested_sources=[s for s in sources if min(direct.loc[s, ["dem","rep"]]) == 0])
-            else:
-                for party in PARTIES[:2]:
-                    names = rows[(rows.src == district) & (rows.party == party)].groupby("candidate").votes.sum()
-                    row[party+"_candidate"] = names.idxmax() if len(names) else ""
-                row["winner"], row["winner_party"] = ("Democratic","DEM") if d>r else ("Republican","REP")
-            output[str(district)] = row
-        folder = DATA / f"district_contests_{lines}"
-        file = f"{scope}_{contest}_{year}.json"
-        meta = dict(scope=scope, contest_type=contest, year=year, district_lines_year=lines,
-                    status="estimated" if estimated else "reported",
-                    source=("2026 DRA blocks" if year==2026 else "2024 RDH precinct splits weighted by block CVAP") if estimated else "Georgia precinct returns",
-                    generated_by="scripts/build_district_races.py")
-        payload = dict(meta=meta, general=dict(results=output))
-        (folder/file).write_text(json.dumps(payload, indent=2)+"\n", encoding="utf8")
-        entry = dict(meta, file=file, rows=n, districts=n, major_party_contested=True,
-                     total_votes=int(table.sum().sum()), **{p+"_total":int(table[p].sum()) for p in PARTIES})
-        update_manifest(folder/"manifest.json", [entry])
-        print(lines, file, entry["total_votes"], flush=True)
+    write_results(scope, contest, year, 2022, cross.groupby(level=1).sum(), direct, rows, cross)
+    write_results(scope, contest, year, 2024, direct, direct, rows)
+
+
+def write_results(scope, contest, year, lines, table, direct, rows, cross=None):
+    assert len(table) == len(direct)
+    estimated = cross is not None
+    output = {}
+    for district, counts in table.iterrows():
+        d, r, o = map(int, counts)
+        total = d+r+o
+        row = dict(dem_votes=d, rep_votes=r, other_votes=o, total_votes=total,
+                   margin_pct=100*(r-d)/total if total else 0)
+        if estimated:
+            contributions = cross.xs(district, level=1)
+            sources = contributions.index[contributions.sum(axis=1)>0].tolist()
+            row.update(source_districts=sources, dem_candidate="Democratic", rep_candidate="Republican",
+                       uncontested_sources=[s for s in sources if min(direct.loc[s, ["dem","rep"]]) == 0])
+        else:
+            for party in PARTIES[:2]:
+                names = rows[(rows.src == district) & (rows.party == party)].groupby("candidate").votes.sum()
+                row[party+"_candidate"] = names.idxmax() if len(names) else ""
+            row["winner"], row["winner_party"] = ("Democratic","DEM") if d>r else ("Republican","REP")
+        output[str(district)] = row
+    folder = DATA / f"district_contests_{lines}"
+    file = f"{scope}_{contest}_{year}.json"
+    meta = dict(scope=scope, contest_type=contest, year=year, district_lines_year=lines,
+                status="estimated" if estimated else "reported",
+                source=("2026 DRA blocks" if year==2026 else "2024 RDH precinct splits weighted by block CVAP") if estimated else ("Data/export-2022NovGen.json" if year == 2022 else "Georgia precinct returns"),
+                generated_by="scripts/build_district_races.py")
+    payload = dict(meta=meta, general=dict(results=output))
+    (folder/file).write_text(json.dumps(payload, indent=2)+"\n", encoding="utf8")
+    entry = dict(meta, file=file, rows=len(table), districts=len(table), major_party_contested=True,
+                 total_votes=int(table.sum().sum()), **{p+"_total":int(table[p].sum()) for p in PARTIES})
+    update_manifest(folder/"manifest.json", [entry])
+    print(lines, file, entry["total_votes"], flush=True)
+
+
+def group_house_estimates():
+    """Keep the 2022 general result intact for readers of individual slices."""
+    folder = DATA / "district_contests_2022"
+    path = folder / "congressional_us_house_2022.json"
+    reported = json.loads(path.read_text(encoding="utf8"))
+    reported["estimates"] = {}
+    for year in (2024, 2026):
+        estimate = json.loads((folder / f"congressional_us_house_{year}.json").read_text(encoding="utf8"))
+        meta = estimate["meta"]
+        assert meta["year"] == year and meta["status"] == "estimated" and meta["district_lines_year"] == 2022
+        assert estimate["general"]["results"].keys() == reported["general"]["results"].keys()
+        reported["estimates"][str(year)] = estimate
+    path.write_text(json.dumps(reported, indent=2)+"\n", encoding="utf8")
+
+
+def build_2022_house():
+    source = json.loads((DATA / "export-2022NovGen.json").read_text(encoding="utf-8-sig"))
+    rows = []
+    for item in source["results"]["ballotItems"]:
+        match = re.fullmatch(r"US House(?: of Representatives - District| Dist) (\d+)", item["name"])
+        if not match:
+            continue
+        for option in item["ballotOptions"]:
+            name = re.sub(r"(?: \((?:I|Rep|Dem)\))+$", "", option["name"]).replace('""', '"')
+            rows.append(dict(office="U.S. House", district=int(match[1]), candidate=name,
+                             party=option["politicalParty"], votes=option["voteCount"]))
+    build(None, RACES[0], 2022, pd.DataFrame(rows))
 
 
 if __name__ == "__main__":
+    build_2022_house()
     b = load_blocks().set_index("GEOID20")
     blocks = gpd.GeoDataFrame(b, geometry=gpd.points_from_xy(b.lon,b.lat), crs=4326)
     for year, file in [(2026,"20261103__ga__general__precinct.csv"), (2024,"20241105__ga__general__precinct-level.csv")]:
         raw = pd.read_csv(DATA/file, low_memory=False).rename(columns={"total_votes":"votes"})
         for race in RACES:
             build(blocks, race, year, raw)
+    group_house_estimates()
