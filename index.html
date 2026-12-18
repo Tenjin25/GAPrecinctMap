@@ -10895,8 +10895,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Cache destroyer token for static data requests.
     // Bump this value when you want browsers/CDNs to fetch fresh files immediately.
-    const DATA_CACHE_BUSTER = '2026-12-18-district-races-v6';
-    const APP_BUILD_ID = '2026-12-18-district-races-v6';
+    const DATA_CACHE_BUSTER = '2026-12-18-district-races-v7';
+    const APP_BUILD_ID = '2026-12-18-district-races-v7';
 
     function withCacheBuster(path) {
       const p = (path || '').toString().trim();
@@ -20156,8 +20156,8 @@ document.addEventListener('DOMContentLoaded', function() {
 	        ...Array.from(grouped.keys()).filter(l => !groupOrder.includes(l)).sort((a, b) => a.localeCompare(b))
 	      ];
 
-	      // Only the 2022 comparison group goes last. Other plans retain the federal office order.
-          if (currentView === 'districts' && Number(currentDistrictLinesYear) === 2022 && grouped.has('US House')) {
+	      // Keep US House last on every congressional plan, including after custom groups.
+          if (currentView === 'districts' && grouped.has('US House')) {
             orderedLabels.splice(orderedLabels.indexOf('US House'), 1);
             orderedLabels.push('US House');
           }
