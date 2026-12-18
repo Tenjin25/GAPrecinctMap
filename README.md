@@ -269,8 +269,19 @@ For the preliminary 2026 general election, `scripts/convert_enhanced_voting_json
 converts the Georgia SOS Enhanced Voting export and preserves precinct IDs in a separate lookup.
 `scripts/build_2026_district_aggregates.py` allocates statewide contests to the directly reported
 2026 congressional and legislative districts, then produces 2022-lines congressional, State House,
-and State Senate versions using the repository's constrained old-lines remap weights. The directly
-reported 2026 U.S. House elections are included in the current-lines congressional archive only.
+and State Senate versions using the repository's constrained old-lines remap weights.
+
+### 2024 and 2026 district races
+
+The Eleventh Circuit [dismissed the appeals over Georgia's remedial maps](https://doitforthecaselaw.com/decisions/eleventh-circuit-24-10231/) as moot. Georgia could use the 2022 lines again in 2028 if those maps can lawfully be implemented by the statutory deadline. The 2028 boundaries remain unsettled.
+
+The atlas puts both election cycles on the same boundaries so readers can compare partisan margins and see which districts might be competitive if the 2022 lines return. Select **2022 Lines** for estimates or **2024 Lines** (the default) for the races as voters saw them.
+
+Run `python scripts/build_district_races.py` after the general district builders. It reads the precinct returns for U.S. House, State House and State Senate and writes both district vintages. The 2024 lines show reported vote totals grouped by the district on the ballot.
+
+The 2022 lines show estimates of votes by party. In 2026 the builder joins the three local DRA files in `Data/dra/2026` to Census block assignments for both plans. Regenerate those files with `python scripts/build_2026_dra_block_csvs.py` if needed. For 2024 it uses the district-specific RDH precinct layers in `Data/ga_2024_gen_prec.zip`. Within each precinct fragment, eligible block points are weighted by citizen voting-age population, falling back to block counts or the nearest eligible block. The resulting party shares are scaled to reported party totals in each original district and rounded by largest remainder.
+
+The builder checks party totals against the precinct returns in each original district. A reconstructed district can include several races or areas where a major party fielded no candidate. The estimates describe ballots cast and cannot establish who would have won under different boundaries.
 
 ## Validation and QA Focus
 

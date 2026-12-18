@@ -1,5 +1,11 @@
 # Change history
 
+## 2026-12-18
+
+- Added 2024 and 2026 U.S. House, State House and State Senate estimates on the 2022 lines. After the Eleventh Circuit dismissed the remedial-map appeals as moot, a possible return to those boundaries in 2028 made a common baseline useful for comparing district margins.
+- Kept reported races on the 2024 lines and made those lines the default. The 2022 view uses RDH precinct data for 2024 and DRA block files for 2026. It flags districts combining multiple races or including uncontested races and omits hypothetical winners.
+- Updated the data cache key so returning visitors fetch the revised contest lists and district results.
+
 ## 2026-11-05
 
 - Add preliminary November 3, 2026 Georgia general and special election results from the Secretary of State election-night export.

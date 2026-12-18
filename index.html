@@ -10520,8 +10520,8 @@ document.addEventListener('DOMContentLoaded', function() {
             <div id="district-lines-control-group" class="control-group" style="margin-bottom:10px;">
                 <span class="section-kicker">District Lines</span>
                 <div class="view-toggle-row" style="display:flex;gap:6px;flex-wrap:wrap;">
-                  <button id="district-lines-2022" class="view-toggle-btn active" type="button" data-testid="lines-2022" aria-label="Use 2022 district lines" aria-pressed="true">2022 Lines</button>
-                  <button id="district-lines-2024" class="view-toggle-btn" type="button" data-testid="lines-2024" aria-label="Use 2024 district lines" aria-pressed="false">2024 Lines</button>
+                  <button id="district-lines-2022" class="view-toggle-btn" type="button" data-testid="lines-2022" aria-label="Use 2022 district lines" aria-pressed="false">2022 Lines</button>
+                  <button id="district-lines-2024" class="view-toggle-btn active" type="button" data-testid="lines-2024" aria-label="Use 2024 district lines" aria-pressed="true">2024 Lines</button>
                 </div>
                 <div style="margin-top:4px;font-size:11px;color:#6b7280;">
                   2022 uses CD118 + 2022 House/Senate maps; 2024 uses CD119 + 2024 House/Senate maps.
@@ -10895,8 +10895,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Cache destroyer token for static data requests.
     // Bump this value when you want browsers/CDNs to fetch fresh files immediately.
-    const DATA_CACHE_BUSTER = '2026-11-24-official-header-v6';
-    const APP_BUILD_ID = '2026-11-24-official-header-v6';
+    const DATA_CACHE_BUSTER = '2026-12-18-district-races-v1';
+    const APP_BUILD_ID = '2026-12-18-district-races-v1';
 
     function withCacheBuster(path) {
       const p = (path || '').toString().trim();
@@ -11511,7 +11511,7 @@ document.addEventListener('DOMContentLoaded', function() {
     let contestManifest = [];
     let districtManifest = [];
     let districtManifestByLines = { '2022': [], '2024': [], '2026': [] };
-    let currentDistrictLinesYear = 2022;
+    let currentDistrictLinesYear = 2024;
     const districtGeometryCache = new Map();
     let congressionalData = []; // Optional legacy district-level table
     let candidateNameCache = new Map();
@@ -19807,6 +19807,10 @@ document.addEventListener('DOMContentLoaded', function() {
 	      if (contestType === 'us_senate' && y === 2022) return 'US Senate (2022)';
 	      if (contestType === 'us_senate_runoff' && y === 2022) return 'US Senate (2022) — Runoff';
       const officeName = formatContestName(contestType, year);
+      if (currentDistrictLinesYear === 2022 && [2024, 2026].includes(y) &&
+          ['us_house', 'state_house', 'state_senate'].includes(contestType)) {
+        return `${officeName} (${year}) — Estimated partisan results on 2022 lines`;
+      }
 	      return Number.isFinite(Number(year)) ? `${officeName} (${year})` : officeName;
 	    }
 
@@ -20041,16 +20045,11 @@ document.addEventListener('DOMContentLoaded', function() {
 	      sel.innerHTML = '<option value="">Select a contest...</option>';
 
 	      const contestYearPairs = {};
-        // Legislative seat races stay out of the shared picker. U.S. House is
-        // allowed because directly reported congressional slices are available.
-        const seatOrDistrictOfficeContestTypes = new Set([
-          'state_house',
-          'state_senate'
-        ]);
-        function isSeatOrDistrictOfficeContestType(contestType) {
+        function isSeatOrDistrictOfficeContestType(contestType, entry) {
           const key = String(contestType || '').trim().toLowerCase();
-          if (!key) return false;
-          if (seatOrDistrictOfficeContestTypes.has(key)) return true;
+          if (key === 'state_house' || key === 'state_senate') {
+            return entry.scope !== key || currentView !== key || ![2024, 2026].includes(Number(entry.year));
+          }
           if (key.startsWith('public_service_commission')) return true;
           if (key.startsWith('district_attorney') || key === 'da' || key.startsWith('solicitor')) return true;
           return false;
@@ -20087,7 +20086,7 @@ document.addEventListener('DOMContentLoaded', function() {
 	        const year = Number(entry.year);
 	        const rows = Number(entry.rows || entry.districts || 0) || 0;
 	        if (!contestType || rows <= 0) return;
-          if (isSeatOrDistrictOfficeContestType(contestType)) return;
+          if (isSeatOrDistrictOfficeContestType(contestType, entry)) return;
 
           // Hide older judicial contests until we have reliable D/R alignment data.
           // Older appellate judicial races are nonpartisan in some cycles; without endorsements they read as "OTHER".
@@ -27523,6 +27522,12 @@ document.addEventListener('DOMContentLoaded', function() {
       const subtitleByScope = scope === 'congressional'
         ? 'Congressional District'
         : (scope === 'state_senate' ? 'State Senate' : 'State House');
+      const estimated = Array.isArray(row.source_districts);
+      const estimateNotes = estimated ? [
+        'Estimated partisan results on 2022 lines',
+        row.source_districts.length > 1 ? 'Multiple races from districts ' + row.source_districts.join(', ') : '',
+        row.uncontested_sources?.length ? 'No major-party opponent in ' + row.uncontested_sources.join(', ') : ''
+      ].filter(Boolean).map(note => `<div class="vhr-subtitle">${escapeHtml(note)}</div>`).join('') : '';
       const districtTitle = formattedDistrictLabel;
       const winnerName = signedMarginPct > 0
         ? shortCandidateLabel(repCandidate, 'Republican')
@@ -27553,14 +27558,14 @@ document.addEventListener('DOMContentLoaded', function() {
         currentSignedMarginPct: signedMarginPct,
         flipYearLabel: prevYearForFlip,
         districtType: subtitleByScope,
-        showWinnerLine: !(currentVizMode === 'demographics' && _demoHTML),
+        showWinnerLine: !estimated && !(currentVizMode === 'demographics' && _demoHTML),
         shiftLineText: Number.isFinite(shiftDelta) ? formatShiftLabel(shiftDelta) : '',
         shiftToneClass: shiftClass,
         shiftYearLabel: (prevYearForFlip && year) ? `${prevYearForFlip}→${year}` : '',
         showShiftLine: currentVizMode === 'shift' && Number.isFinite(shiftDelta) && !!prevYearForFlip,
         leadingContent: currentVizMode === 'demographics' && _demoHTML
           ? `<div class="vhr-demographics">${_demoHTML}<div class="vhr-demographics-divider"></div></div>`
-          : ''
+          : estimateNotes
       });
       const copyText = `${districtLabel} ${districtNum} (Lines ${currentDistrictLinesYear})`;
       showHoverTooltip(
@@ -34980,6 +34985,10 @@ document.addEventListener('DOMContentLoaded', function() {
           let totalRep = 0;
           let totalVotes = 0;
 
+          if (!isStatewideContestType(contestType)) {
+            statewideDemCandidate = 'Democratic';
+            statewideRepCandidate = 'Republican';
+          }
           Object.keys(districtResults).forEach(districtId => {
             const row = districtResults[districtId] || {};
             if (!statewideDemCandidate) statewideDemCandidate = stripRunningMateName((row.dem_candidate || '').toString().trim());
