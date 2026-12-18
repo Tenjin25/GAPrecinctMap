@@ -10895,8 +10895,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Cache destroyer token for static data requests.
     // Bump this value when you want browsers/CDNs to fetch fresh files immediately.
-    const DATA_CACHE_BUSTER = '2026-12-18-district-races-v3';
-    const APP_BUILD_ID = '2026-12-18-district-races-v3';
+    const DATA_CACHE_BUSTER = '2026-12-18-district-races-v4';
+    const APP_BUILD_ID = '2026-12-18-district-races-v4';
 
     function withCacheBuster(path) {
       const p = (path || '').toString().trim();
@@ -19413,18 +19413,6 @@ document.addEventListener('DOMContentLoaded', function() {
       if (districtSliceCache.has(cacheKey)) return districtSliceCache.get(cacheKey);
       if (districtSliceInflight.has(cacheKey)) return districtSliceInflight.get(cacheKey);
 
-      // Read the same 2022-lines House series for the picker, shifts and tooltips.
-      if (linesYear === 2022 && scope === 'congressional' && contestType === 'us_house' &&
-          [2024, 2026].includes(Number(year))) {
-        const series = await loadDistrictSlice(scope, contestType, 2022, linesYear).catch(() => null);
-        const estimate = series?.estimates?.[year];
-        if (estimate?.general?.results && Number(estimate.meta?.year) === Number(year)) {
-          districtSliceCache.set(cacheKey, estimate);
-          return estimate;
-        }
-        // Older deployments can still serve the individual year files.
-      }
-
       const p = atlasPerf(`slice.district:${cacheKey}`, async () => {
 
         const candidatePaths = getPreferredDistrictSlicePaths(scope, contestType, year, linesYear);
@@ -20168,7 +20156,13 @@ document.addEventListener('DOMContentLoaded', function() {
 	        ...Array.from(grouped.keys()).filter(l => !groupOrder.includes(l)).sort((a, b) => a.localeCompare(b))
 	      ];
 
-	      const fragment = document.createDocumentFragment();
+	      // Keep the House elections together after all statewide and judicial groups.
+          if (currentView === 'districts' && grouped.has('US House')) {
+            orderedLabels.splice(orderedLabels.indexOf('US House'), 1);
+            orderedLabels.push('US House');
+          }
+
+          const fragment = document.createDocumentFragment();
 	      orderedLabels.forEach(label => {
 	        const items = (grouped.get(label) || []).slice();
           const isJudicial = (label === 'Supreme Court' || label === 'Court of Appeals');
@@ -20189,7 +20183,10 @@ document.addEventListener('DOMContentLoaded', function() {
 	        items.forEach(item => {
 	          const opt = document.createElement('option');
 	          opt.value = `${item.contestType}_${item.year}`;
-	          if (isJudicial) {
+	          if (item.contestType === 'us_house' && currentView === 'districts') {
+              const estimated = currentDistrictLinesYear === 2022 && [2024, 2026].includes(item.year);
+              opt.textContent = `US House (${item.year})${estimated ? ' — Estimated' : ''}`;
+            } else if (isJudicial) {
               opt.textContent = `${formatContestName(item.contestType, item.year)} (${item.year})`;
 	          } else {
 	              opt.textContent = `${formatContestLabel(item.contestType, item.year)}`;

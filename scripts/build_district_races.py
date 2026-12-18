@@ -115,21 +115,6 @@ def write_results(scope, contest, year, lines, table, direct, rows, cross=None):
     print(lines, file, entry["total_votes"], flush=True)
 
 
-def group_house_estimates():
-    """Keep the 2022 general result intact for readers of individual slices."""
-    folder = DATA / "district_contests_2022"
-    path = folder / "congressional_us_house_2022.json"
-    reported = json.loads(path.read_text(encoding="utf8"))
-    reported["estimates"] = {}
-    for year in (2024, 2026):
-        estimate = json.loads((folder / f"congressional_us_house_{year}.json").read_text(encoding="utf8"))
-        meta = estimate["meta"]
-        assert meta["year"] == year and meta["status"] == "estimated" and meta["district_lines_year"] == 2022
-        assert estimate["general"]["results"].keys() == reported["general"]["results"].keys()
-        reported["estimates"][str(year)] = estimate
-    path.write_text(json.dumps(reported, indent=2)+"\n", encoding="utf8")
-
-
 def build_2022_house():
     source = json.loads((DATA / "export-2022NovGen.json").read_text(encoding="utf-8-sig"))
     rows = []
@@ -152,4 +137,3 @@ if __name__ == "__main__":
         raw = pd.read_csv(DATA/file, low_memory=False).rename(columns={"total_votes":"votes"})
         for race in RACES:
             build(blocks, race, year, raw)
-    group_house_estimates()
