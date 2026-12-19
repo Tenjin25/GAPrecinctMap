@@ -2,6 +2,8 @@
 
 ## 2026-12-18
 
+- Open Congress, State House and State Senate on 2022 lines by default. Restore the 2022 State House and Senate contests from the November election export so both chambers have a reported baseline alongside 2024 and 2026.
+
 - Show reported 2024 and 2026 candidate names, totals and margins on the 2022 map wherever Census blocks match exactly in both directions. This covers GA-01, GA-02, GA-03, GA-08, GA-12, 41 state Senate districts and 120 state House districts. The tooltip identifies renumbered districts. Changed boundaries retain partisan estimates.
 
 - Added 2024 and 2026 U.S. House, State House and State Senate estimates on the 2022 lines. After the Eleventh Circuit dismissed the remedial-map appeals as moot, a possible return to those boundaries in 2028 made a common baseline useful for comparing district margins.

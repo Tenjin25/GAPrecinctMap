@@ -10512,16 +10512,16 @@ document.addEventListener('DOMContentLoaded', function() {
                 <span class="section-kicker">Map Layer</span>
                 <div class="view-toggle-row" style="display:flex;gap:6px;flex-wrap:wrap;">
                   <button id="counties-view" class="view-toggle-btn active" onclick="setMapView('counties')" data-testid="view-counties" aria-label="Show counties view" aria-pressed="true">Counties</button>
-                  <button id="districts-view" class="view-toggle-btn" onclick="setMapView('districts')" data-testid="view-congress" aria-label="Show congressional districts view" aria-pressed="false">Congress</button>
-                  <button id="state-house-view" class="view-toggle-btn" onclick="setMapView('state_house')" data-testid="view-state-house" aria-label="Show state house districts view" aria-pressed="false">State House</button>
-                  <button id="state-senate-view" class="view-toggle-btn" onclick="setMapView('state_senate')" data-testid="view-state-senate" aria-label="Show state senate districts view" aria-pressed="false">State Senate</button>
+                  <button id="districts-view" class="view-toggle-btn" onclick="openDistrictLayer('districts')" data-testid="view-congress" aria-label="Show congressional districts view" aria-pressed="false">Congress</button>
+                  <button id="state-house-view" class="view-toggle-btn" onclick="openDistrictLayer('state_house')" data-testid="view-state-house" aria-label="Show state house districts view" aria-pressed="false">State House</button>
+                  <button id="state-senate-view" class="view-toggle-btn" onclick="openDistrictLayer('state_senate')" data-testid="view-state-senate" aria-label="Show state senate districts view" aria-pressed="false">State Senate</button>
                 </div>
             </div>
             <div id="district-lines-control-group" class="control-group" style="margin-bottom:10px;">
                 <span class="section-kicker">District Lines</span>
                 <div class="view-toggle-row" style="display:flex;gap:6px;flex-wrap:wrap;">
-                  <button id="district-lines-2022" class="view-toggle-btn" type="button" data-testid="lines-2022" aria-label="Use 2022 district lines" aria-pressed="false">2022 Lines</button>
-                  <button id="district-lines-2024" class="view-toggle-btn active" type="button" data-testid="lines-2024" aria-label="Use 2024 district lines" aria-pressed="true">2024 Lines</button>
+                  <button id="district-lines-2022" class="view-toggle-btn active" type="button" data-testid="lines-2022" aria-label="Use 2022 district lines" aria-pressed="true">2022 Lines</button>
+                  <button id="district-lines-2024" class="view-toggle-btn" type="button" data-testid="lines-2024" aria-label="Use 2024 district lines" aria-pressed="false">2024 Lines</button>
                 </div>
                 <div style="margin-top:4px;font-size:11px;color:#6b7280;">
                   2022 uses CD118 + 2022 House/Senate maps; 2024 uses CD119 + 2024 House/Senate maps.
@@ -10895,8 +10895,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Cache destroyer token for static data requests.
     // Bump this value when you want browsers/CDNs to fetch fresh files immediately.
-    const DATA_CACHE_BUSTER = '2026-12-18-district-races-v7';
-    const APP_BUILD_ID = '2026-12-18-district-races-v7';
+    const DATA_CACHE_BUSTER = '2026-12-18-district-races-v9';
+    const APP_BUILD_ID = '2026-12-18-district-races-v9';
 
     function withCacheBuster(path) {
       const p = (path || '').toString().trim();
@@ -11511,7 +11511,7 @@ document.addEventListener('DOMContentLoaded', function() {
     let contestManifest = [];
     let districtManifest = [];
     let districtManifestByLines = { '2022': [], '2024': [], '2026': [] };
-    let currentDistrictLinesYear = 2024;
+    let currentDistrictLinesYear = 2022;
     const districtGeometryCache = new Map();
     let congressionalData = []; // Optional legacy district-level table
     let candidateNameCache = new Map();
@@ -20048,7 +20048,7 @@ document.addEventListener('DOMContentLoaded', function() {
         function isSeatOrDistrictOfficeContestType(contestType, entry) {
           const key = String(contestType || '').trim().toLowerCase();
           if (key === 'state_house' || key === 'state_senate') {
-            return entry.scope !== key || currentView !== key || ![2024, 2026].includes(Number(entry.year));
+            return entry.scope !== key || currentView !== key || ![2022, 2024, 2026].includes(Number(entry.year));
           }
           if (key.startsWith('public_service_commission')) return true;
           if (key.startsWith('district_attorney') || key === 'da' || key.startsWith('solicitor')) return true;
@@ -20792,6 +20792,14 @@ document.addEventListener('DOMContentLoaded', function() {
       }
 
       return false;
+    }
+
+    // Only layer clicks reset the plan. Shared links and searches can specify other lines.
+    async function openDistrictLayer(view) {
+      if (appReady && currentDistrictLinesYear !== 2022) {
+        await setDistrictLinesMode(2022);
+      }
+      return setMapView(view);
     }
 
     async function setMapView(view) {
@@ -27494,7 +27502,7 @@ document.addEventListener('DOMContentLoaded', function() {
       let demCandidate = (row.dem_candidate || '').toString().trim();
       let repCandidate = (row.rep_candidate || '').toString().trim();
       const reportedDistrict = Number(row.reported_district);
-      if (reportedDistrict) {
+      if (reportedDistrict || !isStatewideContestType(contestType)) {
         demCandidate ||= 'No Democratic candidate';
         repCandidate ||= 'No Republican candidate';
       }

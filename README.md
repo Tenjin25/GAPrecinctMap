@@ -275,7 +275,7 @@ and State Senate versions using the repository's constrained old-lines remap wei
 
 The Eleventh Circuit [dismissed the appeals over Georgia's remedial maps](https://doitforthecaselaw.com/decisions/eleventh-circuit-24-10231/) as moot. Georgia could use the 2022 lines again in 2028 if those maps can lawfully be implemented by the statutory deadline. The 2028 boundaries remain unsettled.
 
-The atlas puts both election cycles on the same boundaries so readers can compare partisan margins and see which districts might be competitive if the 2022 lines return. Select **2022 Lines** for estimates or **2024 Lines** (the default) for the races as voters saw them.
+The atlas puts both election cycles on the same boundaries so readers can compare partisan margins and see which districts might be competitive if the 2022 lines return. Congress, State House and State Senate open on **2022 Lines**. Districts with identical boundaries show reported results. Changed districts show partisan estimates. Select **2024 Lines** to see all races as voters saw them.
 
 Run `python scripts/build_district_races.py` after the general district builders. It reads the precinct returns for U.S. House, State House and State Senate and writes both district vintages. The 2024 lines show reported vote totals grouped by the district on the ballot.
 

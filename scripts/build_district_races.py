@@ -128,22 +128,24 @@ def write_results(scope, contest, year, lines, table, direct, rows, cross=None):
     print(lines, file, entry["total_votes"], flush=True)
 
 
-def build_2022_house():
+def build_2022_races():
     source = json.loads((DATA / "export-2022NovGen.json").read_text(encoding="utf-8-sig"))
     rows = []
     for item in source["results"]["ballotItems"]:
-        match = re.fullmatch(r"US House(?: of Representatives - District| Dist) (\d+)", item["name"])
+        match = re.match(r"^(US House|State House|State Senate)(?: of Representatives)?(?: - District| Dist) (\d+)\b", item["name"])
         if not match:
             continue
         for option in item["ballotOptions"]:
             name = re.sub(r"(?: \((?:I|Rep|Dem)\))+$", "", option["name"]).replace('""', '"')
-            rows.append(dict(office="U.S. House", district=int(match[1]), candidate=name,
+            rows.append(dict(office=match[1].replace("US House", "U.S. House"), district=int(match[2]), candidate=name,
                              party=option["politicalParty"], votes=option["voteCount"]))
-    build(None, RACES[0], 2022, pd.DataFrame(rows))
+    raw = pd.DataFrame(rows)
+    for race in RACES:
+        build(None, race, 2022, raw)
 
 
 if __name__ == "__main__":
-    build_2022_house()
+    build_2022_races()
     b = load_blocks().set_index("GEOID20")
     blocks = gpd.GeoDataFrame(b, geometry=gpd.points_from_xy(b.lon,b.lat), crs=4326)
     for year, file in [(2026,"20261103__ga__general__precinct.csv"), (2024,"20241105__ga__general__precinct-level.csv")]:

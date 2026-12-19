@@ -1262,6 +1262,23 @@
     {
       "scope": "state_house",
       "contest_type": "state_house",
+      "year": 2022,
+      "district_lines_year": 2022,
+      "status": "reported",
+      "source": "Data/export-2022NovGen.json",
+      "generated_by": "scripts/build_district_races.py",
+      "file": "state_house_state_house_2022.json",
+      "rows": 180,
+      "districts": 180,
+      "major_party_contested": true,
+      "total_votes": 3619078,
+      "dem_total": 1619542,
+      "rep_total": 1999536,
+      "other_total": 0
+    },
+    {
+      "scope": "state_house",
+      "contest_type": "state_house",
       "year": 2024,
       "district_lines_year": 2022,
       "status": "mixed",
@@ -1995,6 +2012,23 @@
       "match_coverage_pct": 100.0,
       "county_reconciled": true,
       "status": "preliminary"
+    },
+    {
+      "scope": "state_senate",
+      "contest_type": "state_senate",
+      "year": 2022,
+      "district_lines_year": 2022,
+      "status": "reported",
+      "source": "Data/export-2022NovGen.json",
+      "generated_by": "scripts/build_district_races.py",
+      "file": "state_senate_state_senate_2022.json",
+      "rows": 56,
+      "districts": 56,
+      "major_party_contested": true,
+      "total_votes": 3591726,
+      "dem_total": 1606415,
+      "rep_total": 1985311,
+      "other_total": 0
     },
     {
       "scope": "state_senate",
