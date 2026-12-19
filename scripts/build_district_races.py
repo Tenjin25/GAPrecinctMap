@@ -101,16 +101,15 @@ def write_results(scope, contest, year, lines, table, direct, rows, cross=None):
             sources = contributions.index[contributions.sum(axis=1)>0].tolist()
             row.update(source_districts=sources, dem_candidate="Democratic", rep_candidate="Republican",
                        uncontested_sources=[s for s in sources if min(direct.loc[s, ["dem","rep"]]) == 0])
-            if scope == "congressional":
-                by_source = contributions.sum(axis=1)
-                primary = int(by_source.idxmax())
-                if by_source[primary] > total / 2:
-                    row["primary_district"] = primary
-                    row["primary_votes"] = int(by_source[primary])
-                    for party in PARTIES[:2]:
-                        names = rows[(rows.src == primary) & (rows.party == party)].groupby("candidate").votes.sum()
-                        if len(names):
-                            row[party+"_candidate"] = re.sub(r"\s*\(I\)$", "", names.idxmax())
+            by_source = contributions.sum(axis=1)
+            primary = int(by_source.idxmax())
+            if by_source[primary] > total / 2:
+                row["primary_district"] = primary
+                row["primary_votes"] = int(by_source[primary])
+                for party in PARTIES[:2]:
+                    names = rows[(rows.src == primary) & (rows.party == party)].groupby("candidate").votes.sum()
+                    if len(names):
+                        row[party+"_candidate"] = re.sub(r"\s*\(I\)$", "", names.idxmax())
         else:
             source = identical.get(district, district)
             if estimated:

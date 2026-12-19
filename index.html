@@ -10895,8 +10895,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Cache destroyer token for static data requests.
     // Bump this value when you want browsers/CDNs to fetch fresh files immediately.
-    const DATA_CACHE_BUSTER = '2026-12-18-district-races-v10';
-    const APP_BUILD_ID = '2026-12-18-district-races-v10';
+    const DATA_CACHE_BUSTER = '2026-12-18-district-races-v11';
+    const APP_BUILD_ID = '2026-12-18-district-races-v11';
 
     function withCacheBuster(path) {
       const p = (path || '').toString().trim();
@@ -27548,12 +27548,15 @@ document.addEventListener('DOMContentLoaded', function() {
         ? 'Congressional District'
         : (scope === 'state_senate' ? 'State Senate' : 'State House');
       const estimated = Array.isArray(row.source_districts);
+      const sourceLabel = scope === 'congressional'
+        ? `GA-${String(row.primary_district).padStart(2, '0')}`
+        : `${subtitleByScope} District ${Number(row.primary_district)}`;
       const resultNotes = reportedDistrict
         ? `<div class="vhr-subtitle">Reported results · ${reportedDistrict === Number(districtNum)
           ? 'Unchanged boundaries' : `Same boundaries as ${Number(year)} District ${reportedDistrict}`}</div>`
         : estimated ? [
         'Estimated partisan results on 2022 lines',
-        row.primary_district ? `Names from GA-${String(row.primary_district).padStart(2, '0')} (${(100 * row.primary_votes / row.total_votes).toFixed(1)}% of votes). Totals combine races.` :
+        row.primary_district ? `Names from ${sourceLabel} (${(100 * row.primary_votes / row.total_votes).toFixed(1)}% of votes). Party totals include all contributing districts.` :
         row.source_districts.length > 1 ? 'Multiple races from districts ' + row.source_districts.join(', ') : '',
         row.uncontested_sources?.length ? 'No major-party opponent in ' + row.uncontested_sources.join(', ') : ''
       ].filter(Boolean).map(note => `<div class="vhr-subtitle">${escapeHtml(note)}</div>`).join('') : '';
