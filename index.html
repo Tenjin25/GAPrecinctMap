@@ -10895,8 +10895,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Cache destroyer token for static data requests.
     // Bump this value when you want browsers/CDNs to fetch fresh files immediately.
-    const DATA_CACHE_BUSTER = '2026-12-18-district-races-v9';
-    const APP_BUILD_ID = '2026-12-18-district-races-v9';
+    const DATA_CACHE_BUSTER = '2026-12-18-district-races-v10';
+    const APP_BUILD_ID = '2026-12-18-district-races-v10';
 
     function withCacheBuster(path) {
       const p = (path || '').toString().trim();
@@ -19809,7 +19809,7 @@ document.addEventListener('DOMContentLoaded', function() {
       const officeName = formatContestName(contestType, year);
       if (currentDistrictLinesYear === 2022 && [2024, 2026].includes(y) &&
           ['us_house', 'state_house', 'state_senate'].includes(contestType)) {
-        return `${officeName} (${year}) — Reported and estimated`;
+        return `${officeName} (${year}) — 2022 lines · Reported and estimated`;
       }
 	      return Number.isFinite(Number(year)) ? `${officeName} (${year})` : officeName;
 	    }
@@ -20156,10 +20156,16 @@ document.addEventListener('DOMContentLoaded', function() {
 	        ...Array.from(grouped.keys()).filter(l => !groupOrder.includes(l)).sort((a, b) => a.localeCompare(b))
 	      ];
 
-	      // Keep US House last on every congressional plan, including after custom groups.
-          if (currentView === 'districts' && grouped.has('US House')) {
-            orderedLabels.splice(orderedLabels.indexOf('US House'), 1);
-            orderedLabels.push('US House');
+	      // Keep each district layer's own elections below statewide and custom contests.
+          const districtOffice = {
+            districts: 'us_house',
+            state_house: 'state_house',
+            state_senate: 'state_senate'
+          }[currentView];
+          if (districtOffice) {
+            const officeLabel = groupLabelForContestType(districtOffice);
+            const position = orderedLabels.indexOf(officeLabel);
+            if (position !== -1) orderedLabels.push(...orderedLabels.splice(position, 1));
           }
 
           const fragment = document.createDocumentFragment();
@@ -20183,10 +20189,7 @@ document.addEventListener('DOMContentLoaded', function() {
 	        items.forEach(item => {
 	          const opt = document.createElement('option');
 	          opt.value = `${item.contestType}_${item.year}`;
-	          if (item.contestType === 'us_house' && currentView === 'districts') {
-              const mixed = currentDistrictLinesYear === 2022 && [2024, 2026].includes(item.year);
-              opt.textContent = `US House (${item.year})${mixed ? ' — Reported and estimated' : ''}`;
-            } else if (isJudicial) {
+	          if (isJudicial) {
               opt.textContent = `${formatContestName(item.contestType, item.year)} (${item.year})`;
 	          } else {
 	              opt.textContent = `${formatContestLabel(item.contestType, item.year)}`;
@@ -27550,6 +27553,7 @@ document.addEventListener('DOMContentLoaded', function() {
           ? 'Unchanged boundaries' : `Same boundaries as ${Number(year)} District ${reportedDistrict}`}</div>`
         : estimated ? [
         'Estimated partisan results on 2022 lines',
+        row.primary_district ? `Names from GA-${String(row.primary_district).padStart(2, '0')} (${(100 * row.primary_votes / row.total_votes).toFixed(1)}% of votes). Totals combine races.` :
         row.source_districts.length > 1 ? 'Multiple races from districts ' + row.source_districts.join(', ') : '',
         row.uncontested_sources?.length ? 'No major-party opponent in ' + row.uncontested_sources.join(', ') : ''
       ].filter(Boolean).map(note => `<div class="vhr-subtitle">${escapeHtml(note)}</div>`).join('') : '';
